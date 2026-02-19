@@ -2,6 +2,8 @@ import pygame
 from constants import SCREEN_WIDTH, SCREEN_HEIGHT
 from logger import log_state
 import player
+import asteroid
+import asteroidfield
 
 def main():
     print(f"Starting Asteroids with pygane version {pygame.version.ver})")
@@ -11,13 +13,17 @@ def main():
     pygame.init()
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
+    asteroids = pygame.sprite.Group()
 
     player.Player.containers = (updatable, drawable)
+    asteroid.Asteroid.containers = (asteroids, updatable, drawable)
+    asteroidfield.AsteroidField.containers = (updatable, )
     
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     clock = pygame.time.Clock()
     dt = 0
     pc = player.Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
+    field = asteroidfield.AsteroidField()
 
     while True:
         log_state()
@@ -26,8 +32,8 @@ def main():
                 return
         screen.fill("black")
         
-        for sprite in updatable:
-            sprite.update(dt)
+        updatable.update(dt)
+        print(len(asteroids), len(drawable), len(updatable))        #TRACE
 
         for sprite in drawable:
             sprite.draw(screen)
