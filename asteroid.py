@@ -5,6 +5,7 @@ from constants import LINE_WIDTH
 class Asteroid(circleshape.CircleShape):
     def __init__(self, x, y, radius):
         super().__init__(x, y, radius)
+
         self.color = "white"
         self.line_width = LINE_WIDTH
 

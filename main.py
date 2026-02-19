@@ -1,12 +1,13 @@
 import pygame
 from constants import SCREEN_WIDTH, SCREEN_HEIGHT
-from logger import log_state
+from logger import log_state, log_event
 import player
 import asteroid
 import asteroidfield
+import sys
 
 def main():
-    print(f"Starting Asteroids with pygane version {pygame.version.ver})")
+    print(f"Starting Asteroids with pygame version {pygame.version.ver})")
     print(f"Screen width: {SCREEN_WIDTH}")
     print(f"Screen height: {SCREEN_HEIGHT}")
 
@@ -33,8 +34,15 @@ def main():
         screen.fill("black")
         
         updatable.update(dt)
-        print(len(asteroids), len(drawable), len(updatable))        #TRACE
 
+        for a in asteroids:
+            if a.collides_with(pc):
+                log_event("player_hit")
+                print("Game over!")
+                sys.exit()
+
+        screen.fill("black")
+        
         for sprite in drawable:
             sprite.draw(screen)
 
